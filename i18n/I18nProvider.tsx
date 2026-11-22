@@ -45,9 +45,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     setLocaleState(detectLocale());
   }, []);
 
+  // Each page sets its own tab title (see useDocumentTitle).
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = DICTIONARIES[locale].meta.title;
   }, [locale]);
 
   const setLocale = useCallback((next: Locale) => {

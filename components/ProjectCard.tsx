@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "motion/react";
-import { BookOpen, ExternalLink, Github } from "lucide-react";
+import { ArrowRight, BookOpen, ExternalLink, Github } from "lucide-react";
+import { caseStudyHref, hasCaseStudy } from "@/data/caseStudies";
 import type { LucideIcon } from "lucide-react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
@@ -16,7 +18,7 @@ interface ProjectCardProps {
 }
 
 /** Themed cover used until a real screenshot exists (or if it fails to load). */
-function ThemedCover({ project, category }: { project: Project; category: string }) {
+export function ThemedCover({ project, category }: { project: Project; category: string }) {
   const Icon = project.icon;
   return (
     <div
@@ -114,6 +116,17 @@ export function ProjectCard({ project, index, variant = "featured" }: ProjectCar
             </li>
           ))}
         </ul>
+
+        {featured && hasCaseStudy(project.slug) && (
+          <Link
+            href={caseStudyHref(project.slug)}
+            aria-label={t.caseStudy.readLabel(title)}
+            className="group/cta relative z-10 mb-5 inline-flex items-center justify-center gap-2 rounded-lg border border-purple-400/40 bg-purple-500/15 px-4 py-2.5 font-display text-sm tracking-wider text-purple-100 transition-colors hover:border-purple-300/60 hover:bg-purple-500/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-300"
+          >
+            {t.caseStudy.read}
+            <ArrowRight size={16} className="transition-transform group-hover/cta:translate-x-1" aria-hidden="true" />
+          </Link>
+        )}
 
         <div className="flex flex-wrap gap-4">
           {links.code && (

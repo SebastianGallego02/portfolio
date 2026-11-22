@@ -28,6 +28,47 @@ export interface Project {
   featured: boolean;
 }
 
+export interface CaseStudyFact {
+  /** Short figure, e.g. "222" or "5%". */
+  value: string;
+  label: Localized;
+}
+
+export interface ArchitectureStep {
+  /** Component name; not translated. */
+  name: string;
+  detail: Localized;
+  /** Label on the arrow to the next step, e.g. "REST + JWT". */
+  via?: Localized;
+}
+
+export interface CaseStudyDecision {
+  title: Localized;
+  decision: Localized;
+  tradeoff: Localized;
+  /** Link to the decision record (ADR) or README section that documents it. */
+  source?: string;
+}
+
+/** Long-form write-up of a featured project, published at /projects/<slug>. */
+export interface CaseStudy {
+  /** Must match a `Project.slug`. */
+  slug: string;
+  facts: CaseStudyFact[];
+  /** Paragraphs. */
+  challenge: Localized<string[]>;
+  /** Paragraphs. */
+  approach: Localized<string[]>;
+  architecture: { steps: ArchitectureStep[]; notes: Localized<string[]> };
+  decisions: CaseStudyDecision[];
+  /** Overrides the default "Quality and testing" heading. */
+  qualityTitle?: Localized;
+  quality: Localized<string[]>;
+  /** Short caveat shown above the next steps, e.g. "Designed, not built yet". */
+  nextStepsNote?: Localized;
+  nextSteps: Localized<string[]>;
+}
+
 export interface SkillCategory {
   name: Localized;
   icon: LucideIcon;

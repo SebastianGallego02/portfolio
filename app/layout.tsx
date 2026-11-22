@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cinzel, Inter } from "next/font/google";
+import { Providers } from "./providers";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -43,7 +44,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`dark ${inter.variable} ${cinzel.variable}`}>
-      <body className="min-h-screen bg-void font-sans text-gray-100 antialiased">{children}</body>
+      <body className="min-h-screen bg-void font-sans text-gray-100 antialiased">
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

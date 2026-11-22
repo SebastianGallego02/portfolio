@@ -1,9 +1,9 @@
 "use client";
 
-import { MotionConfig } from "motion/react";
 import { Toaster } from "sonner";
-import { I18nProvider } from "@/i18n/I18nProvider";
+import { useI18n } from "@/i18n/I18nProvider";
 import type { SectionId } from "@/lib/sections";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { useHashSection } from "@/hooks/useHashSection";
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
@@ -31,19 +31,18 @@ function renderSection(section: SectionId, onBack: () => void) {
 
 export default function Home() {
   const { section, goHome } = useHashSection();
+  const { t } = useI18n();
+  useDocumentTitle(t.meta.title);
 
   return (
-    <I18nProvider>
-      {/* Honour the OS "reduce motion" setting for every transform animation. */}
-      <MotionConfig reducedMotion="user">
-        <Navigation activeSection={section} onHome={goHome} />
-        <main>
-          <CardFlip viewKey={section ?? "home"}>
-            {section ? renderSection(section, goHome) : <Hero />}
-          </CardFlip>
-        </main>
-        <Toaster position="bottom-right" theme="dark" />
-      </MotionConfig>
-    </I18nProvider>
+    <>
+      <Navigation activeSection={section} onHome={goHome} />
+      <main>
+        <CardFlip viewKey={section ?? "home"}>
+          {section ? renderSection(section, goHome) : <Hero />}
+        </CardFlip>
+      </main>
+      <Toaster position="bottom-right" theme="dark" />
+    </>
   );
 }

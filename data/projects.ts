@@ -37,6 +37,13 @@ export const projects: Project[] = [
       code: `${GITHUB}/grocery-list-app`,
       docs: `${GITHUB}/grocery-list-app/tree/master/docs`,
     },
+    image: {
+      src: "/images/grocery-list.png",
+      alt: {
+        en: "Grocery List app showing a shopping list with items to buy, items in the basket and a progress bar",
+        es: "App Grocery List mostrando una lista de compras con productos por comprar, productos en la canasta y una barra de progreso",
+      },
+    },
     featured: true,
   },
   {

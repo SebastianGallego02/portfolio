@@ -72,7 +72,7 @@ export function ProjectCard({ project, index, variant = "featured" }: ProjectCar
             src={project.image.src}
             alt={pick(project.image.alt)}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
             fallback={cover}
           />
         ) : (

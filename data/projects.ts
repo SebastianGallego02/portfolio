@@ -74,6 +74,13 @@ export const projects: Project[] = [
     category: { en: "AI · Tool calling", es: "IA · Tool calling" },
     icon: Bot,
     links: { code: `${GITHUB}/Chatbot` },
+    image: {
+      src: "/images/ai-sales-assistant.png",
+      alt: {
+        en: "AI Sales Assistant chat answering a request for iPhones with prices and descriptions from the catalog",
+        es: "Chat del AI Sales Assistant respondiendo una consulta sobre iPhones con precios y descripciones del catálogo",
+      },
+    },
     featured: true,
   },
   {

@@ -1,49 +1,51 @@
-// Tipos globales del proyecto
+import type { LucideIcon } from "lucide-react";
+import type { Localized } from "@/i18n/config";
+
+export interface ProjectLinks {
+  code?: string;
+  demo?: string;
+  docs?: string;
+}
 
 export interface Project {
-  id: string
-  title: string
-  description: string
-  image: string
-  technologies: string[]
-  githubUrl?: string
-  liveUrl?: string
-  featured: boolean
+  slug: string;
+  /** Product names are not translated. */
+  title: string;
+  /** One-line, impact-oriented summary shown under the title. */
+  tagline: Localized;
+  description: Localized;
+  /** Short proof points; shown on featured cards. */
+  highlights?: Localized<string[]>;
+  stack: string[];
+  /** Extra context shown as a badge, e.g. "Technical assessment". */
+  context?: Localized;
+  /** Short label shown on the themed cover when there is no screenshot. */
+  category: Localized;
+  /** Icon used by the themed cover when there is no screenshot. */
+  icon: LucideIcon;
+  links: ProjectLinks;
+  image?: { src: string; alt: Localized };
+  featured: boolean;
 }
 
-export interface Skill {
-  id: string
-  name: string
-  level: number
-  category: 'frontend' | 'backend' | 'tools' | 'design'
-  icon?: string
+export interface SkillCategory {
+  name: Localized;
+  icon: LucideIcon;
+  items: Localized<string[]>;
 }
 
-export interface ContactForm {
-  name: string
-  email: string
-  subject: string
-  message: string
+export interface TimelineEntry {
+  dateRange: Localized;
+  /** Role or degree. */
+  title: Localized;
+  /** Company, client or institution, with location/modality. */
+  organization: Localized;
+  highlights?: Localized<string[]>;
 }
 
-export interface NavigationItem {
-  id: string
-  label: string
-  href: string
-  icon?: string
+/** Heading with one accented word: `{pre}<accent>{post}`. */
+export interface AccentText {
+  pre?: string;
+  accent: string;
+  post?: string;
 }
-
-export interface AnimationConfig {
-  duration: number
-  delay: number
-  easing: string
-}
-
-export interface ThemeConfig {
-  primary: string
-  secondary: string
-  accent: string
-  background: string
-  foreground: string
-}
-

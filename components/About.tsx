@@ -1,127 +1,88 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useRef } from "react";
-import { ImageWithFallback } from "./ui/figma/ImageWithFallback";
-import { Code2, Palette, Zap } from "lucide-react";
+import { Cloud, Code2, Languages, Workflow } from "lucide-react";
+import { useI18n } from "@/i18n/I18nProvider";
+import { AccentTitle } from "./AccentTitle";
 import { GothicOrnament } from "./GothicOrnament";
-import { BackButton } from "./BackButton";
-import { FloatingParticles } from "./FloatingParticles";
+import { ImageWithFallback } from "./ImageWithFallback";
+import { SectionLayout } from "./SectionLayout";
 
 interface AboutProps {
   onBack: () => void;
 }
 
-export function About({ onBack }: AboutProps) {
-  const ref = useRef(null);
-  const isInView = true;
+/** Icons for the three feature cards, in the same order as `t.about.features`. */
+const FEATURE_ICONS = [Code2, Workflow, Cloud];
 
-  const features = [
-    {
-      icon: <Code2 className="w-6 h-6" />,
-      title: "Fullstack Development",
-      description: "Building scalable applications from backend to frontend",
-    },
-    {
-      icon: <Palette className="w-6 h-6" />,
-      title: "UI/UX Design",
-      description: "Creating dynamic and usable interfaces with responsive design",
-    },
-    {
-      icon: <Zap className="w-6 h-6" />,
-      title: "Microservices & DevOps",
-      description: "Designing modular architectures and deploying with Docker",
-    },
-  ];
+export function About({ onBack }: AboutProps) {
+  const { t } = useI18n();
 
   return (
-    <section
-      id="about"
-      ref={ref}
-      className="min-h-screen py-20 px-4 bg-gradient-to-b from-[#0a0a0f] via-[#0f0f1a] to-[#0a0a0f] relative overflow-x-hidden overflow-y-auto"
-    >
-      <FloatingParticles />
-      <BackButton onBack={onBack} />
-      
-      {/* Ornamentos góticos en las 4 esquinas */}
-      <GothicOrnament position="bottom-left" size="xlarge" className="opacity-90" />
-      <GothicOrnament position="bottom-right" size="xlarge" className="opacity-90" />
-      <div className="max-w-6xl mx-auto relative z-10">
+    <SectionLayout id="about" onBack={onBack} gradient title={<AccentTitle value={t.about.title} />}>
+      <div className="mb-16 grid items-center gap-12 md:grid-cols-2">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="relative"
         >
-          <h2 className="text-4xl md:text-5xl text-gray-100 mb-4">
-            About <span className="text-purple-400">Me</span>
-          </h2>
-          <div className="w-20 h-1 bg-purple-500 mx-auto" />
+          <div className="relative overflow-hidden rounded-lg border border-purple-500/20 shadow-2xl shadow-purple-500/10">
+            <GothicOrnament position="top-left" />
+            <GothicOrnament position="bottom-right" />
+            <ImageWithFallback src="/images/yo.jpg" alt={t.about.photoAlt} className="h-auto w-full rounded-lg" />
+            <div className="absolute inset-0 bg-gradient-to-t from-void via-transparent to-transparent" />
+          </div>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative"
-          >
-            <div className="relative overflow-hidden rounded-lg border border-purple-500/20 shadow-2xl shadow-purple-500/10">
-              <GothicOrnament position="top-left" />
-              <GothicOrnament position="bottom-right" />
-              <ImageWithFallback
-                src="/images/yo.jpg"
-                alt="Sebastian Gallego Loaiza"
-                className="w-full h-auto rounded-lg"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent" />
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="space-y-6"
-          >
-            <p className="text-gray-300 leading-relaxed">
-              Fullstack Developer with experience building scalable web and mobile applications 
-              using React, Next.js, Node.js, and Spring Boot. I specialize in designing modular 
-              architectures and deploying microservices with Docker and Linode.
-            </p>
-            <p className="text-gray-300 leading-relaxed">
-              I've led projects that improved API efficiency by 30% and enhanced user engagement 
-              through responsive UI/UX design. My experience includes development of RESTful APIs, 
-              fullstack applications from backend services to frontend interfaces, and creation of 
-              dynamic interfaces with React and JavaScript.
-            </p>
-            <p className="text-gray-300 leading-relaxed">
-              Bilingual (English/Spanish), I thrive in agile, multicultural teams and remote 
-              environments. I apply software design principles and best programming practices to 
-              ensure maintainable and scalable code.
-            </p>
-          </motion.div>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {features.map((feature, index) => (
-            <motion.div
-              key={feature.title}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
-              className="bg-gradient-to-br from-purple-950/20 to-transparent border border-purple-500/20 rounded-lg p-6 hover:border-purple-500/40 transition-colors group relative"
-            >
-              <GothicOrnament position="top-right" className="opacity-20 mt-4" />
-              <div className="text-purple-400 mb-4 group-hover:scale-110 transition-transform">
-                {feature.icon}
-              </div>
-              <h3 className="text-gray-100 mb-2">{feature.title}</h3>
-              <p className="text-gray-400">{feature.description}</p>
-            </motion.div>
+        <motion.div
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="space-y-6 leading-relaxed text-gray-300"
+        >
+          {t.about.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
           ))}
-        </div>
+
+          <div className="rounded-lg border border-purple-500/20 bg-purple-500/5 p-5">
+            <h3 className="mb-3 flex items-center gap-2 text-gray-100">
+              <Languages className="h-5 w-5 text-purple-400" aria-hidden="true" />
+              {t.about.languagesTitle}
+            </h3>
+            <dl className="space-y-1 text-sm">
+              {t.about.languages.map(({ name, level }) => (
+                <div key={name}>
+                  <dt className="inline text-purple-400">{name}: </dt>
+                  <dd className="inline text-gray-300">{level}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </motion.div>
       </div>
-    </section>
+
+      <ul className="grid gap-8 md:grid-cols-3">
+        {t.about.features.map(({ title, description }, index) => {
+          const Icon = FEATURE_ICONS[index] ?? Code2;
+          return (
+            <motion.li
+              key={title}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
+              className="group relative rounded-lg border border-purple-500/20 bg-gradient-to-br from-purple-950/20 to-transparent p-6 transition-colors hover:border-purple-500/40"
+            >
+              <GothicOrnament position="top-right" className="mt-4 opacity-20" />
+              <div className="mb-4 text-purple-400 transition-transform group-hover:scale-110">
+                <Icon className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <h3 className="mb-2 text-gray-100">{title}</h3>
+              <p className="text-gray-400">{description}</p>
+            </motion.li>
+          );
+        })}
+      </ul>
+    </SectionLayout>
   );
 }

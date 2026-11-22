@@ -1,92 +1,66 @@
-##Este es un proyecto de [Next.js](https://nextjs.org/) con React y TypeScript, inspirado en el estilo visual de Hollow Knight.
+# Portfolio — Sebastian Gallego Loaiza
 
-## Tecnologías Utilizadas
+Portafolio personal construido con Next.js (exportación estática) y React, con una estética gótica inspirada en Hollow Knight.
 
-- **Next.js 14** - Framework de React con App Router
-- **React 18** - Biblioteca de interfaz de usuario
-- **TypeScript** - Tipado estático
-- **Tailwind CSS** - Framework de CSS utilitario
-- **Radix UI** - Componentes de interfaz accesibles
-- **Framer Motion** - Animaciones fluidas
-- **Lucide React** - Iconos
-- **Sonner** - Notificaciones toast
+## Tecnologías
 
-## Características
+- **Next.js 14** (App Router, `output: 'export'`) + **React 18** + **TypeScript**
+- **Tailwind CSS 3** con tipografías Cinzel e Inter vía `next/font`
+- **Motion** para animaciones (respeta `prefers-reduced-motion`)
+- **EmailJS** para el formulario de contacto y **Sonner** para notificaciones
+- **Lucide** para iconos
 
-- ✨ Diseño inspirado en Hollow Knight
-- 🎨 Animaciones fluidas con Framer Motion
-- 📱 Diseño responsivo
-- 🌙 Tema oscuro
-- 🎯 Navegación con flip cards
-- 💫 Partículas flotantes
-- 🎭 Ornamentos góticos
+## Desarrollo
 
-## Empezar
-
-### Prerrequisitos
-
-- Node.js (versión 18 o superior)
-- npm o yarn
-
-### Instalación
-
-1. Clona el repositorio
-2. Instala las dependencias:
-   ```bash
-   npm install
-   # o
-   yarn install
-   ```
-
-### Desarrollo
-
-Para iniciar el servidor de desarrollo:
+Requiere Node.js 18.17 o superior.
 
 ```bash
-npm run dev
-# o
-yarn dev
+npm install
+npm run dev      # http://localhost:3000
+npm run lint
+npm run build    # genera el sitio estático en out/
 ```
 
-Abre [http://localhost:3000](http://localhost:3000) para verlo en el navegador.
+### Variables de entorno
 
-### Construcción para Producción
+El formulario de contacto usa EmailJS. Crea un `.env.local` (y configura las mismas variables en Netlify):
 
-Para construir el proyecto para producción:
-
-```bash
-npm run build
-# o
-yarn build
+```env
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=...
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=...
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=...
 ```
 
-Los artefactos de construcción se almacenarán en el directorio `.next/`.
+Si faltan, el formulario muestra un aviso con el email de contacto en lugar de fallar en silencio.
 
-Para iniciar el servidor de producción:
+## Navegación
 
-```bash
-npm start
-# o
-yarn start
+Cada sección tiene su propia URL mediante hash (`/#projects`, `/#experience`, `/#contact`…). Así se pueden compartir enlaces directos y funcionan los botones atrás/adelante del navegador, sin necesitar reescrituras en el servidor. La lógica vive en `hooks/useHashSection.ts` y la transición entre vistas en `components/CardFlip.tsx`.
+
+## Idiomas (EN / ES)
+
+El sitio está disponible en inglés y español, con un selector EN | ES en la barra superior.
+
+- **Textos de interfaz:** `i18n/dictionaries/en.ts` y `es.ts`. El diccionario español está tipado contra el inglés, así que una clave que falte rompe el build.
+- **Contenido** (proyectos, experiencia, skills): en `data/`, con cada texto escrito como `{ en: "...", es: "..." }`.
+- **Idioma inicial:** `?lang=es` o `?lang=en` en la URL; si no, la elección guardada en `localStorage`; si no, el idioma del navegador. Por ejemplo, `https://<tu-sitio>/?lang=es#projects` abre los proyectos en español.
+
+## Estructura
+
+```
+app/            layout (metadata, fuentes) y página principal
+components/     secciones (About, Projects, Skills, Experience, Contact) y piezas compartidas
+                (SectionLayout, ProjectCard, Navigation, ornamentos, partículas)
+data/           contenido editable: proyectos, skills, experiencia y educación
+hooks/          useHashSection (sincronización sección ↔ URL)
+i18n/           configuración de idiomas, diccionarios EN/ES y I18nProvider
+lib/            definición de secciones y utilidades
+types/          tipos del contenido (Project, Skill, TimelineEntry)
+public/images/  imágenes de proyectos y foto
 ```
 
-## Estructura del Proyecto
+Para añadir o editar un proyecto basta con modificar `data/projects.ts`. Si un proyecto no tiene `image`, la tarjeta muestra una portada temática con su icono y categoría.
 
-```
-├── app/                    # App Router de Next.js
-│   ├── globals.css        # Estilos globales
-│   ├── layout.tsx         # Layout raíz
-│   └── page.tsx           # Página principal
-├── components/            # Componentes reutilizables
-│   ├── ui/               # Componentes de UI base
-│   └── figma/            # Componentes específicos
-├── public/               # Archivos estáticos
-└── styles/               # Archivos de estilos adicionales
-```
+## Despliegue
 
-## Scripts Disponibles
-
-- `npm run dev` - Inicia el servidor de desarrollo
-- `npm run build` - Construye la aplicación para producción
-- `npm run start` - Inicia el servidor de producción
-- `npm run lint` - Ejecuta el linter de ESLint
+Netlify (`netlify.toml`): ejecuta `npm run build` y publica la carpeta `out/`.

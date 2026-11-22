@@ -1,16 +1,10 @@
 /** @type {import('next').NextConfig} */
-const basePath = '';
-
 const nextConfig = {
-  output: 'export',
+  // Fully static site, deployed to Netlify from the `out/` folder.
+  output: "export",
   images: {
     unoptimized: true,
   },
-  basePath: basePath,
-  assetPrefix: basePath ? `${basePath}/` : '',
-  env: {
-    NEXT_PUBLIC_BASE_PATH: basePath,
-  },
 };
 
-export default nextConfig;
+module.exports = nextConfig;

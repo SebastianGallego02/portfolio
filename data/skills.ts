@@ -12,7 +12,7 @@ export const skillCategories: SkillCategory[] = [
   {
     name: same("Frontend"),
     icon: Layout,
-    items: same(["React", "React Native", "Next.js", "Angular"]),
+    items: same(["React", "React Native", "Next.js", "Angular", "Vue.js", "Vuetify", "PWA"]),
   },
   {
     name: same("Backend"),
@@ -40,7 +40,7 @@ export const skillCategories: SkillCategory[] = [
   {
     name: { en: "Testing & Tools", es: "Pruebas y herramientas" },
     icon: TestTube,
-    items: same(["Jest", "JUnit", "Unittest", "Postman", "Figma"]),
+    items: same(["Jest", "Vitest", "JUnit", "Unittest", "Postman", "Figma"]),
   },
   {
     name: { en: "Software Engineering", es: "Ingeniería de software" },

@@ -1,4 +1,4 @@
-import { Bot, Cpu, NotebookPen, ShoppingBasket, Store } from "lucide-react";
+import { Bot, Cpu, Dumbbell, NotebookPen, ShoppingBasket, Store } from "lucide-react";
 import { same } from "@/i18n/config";
 import type { Project } from "@/types";
 
@@ -112,6 +112,33 @@ export const projects: Project[] = [
     icon: Store,
     links: { code: `${GITHUB}/Affiliates-engine` },
     featured: true,
+  },
+  {
+    slug: "pulso",
+    title: "Pulso",
+    tagline: {
+      en: "Installable, offline-first PWA to plan gym routines, train them and track progress.",
+      es: "PWA instalable y offline-first para planificar rutinas de gimnasio, entrenarlas y seguir el progreso.",
+    },
+    description: {
+      en: "Mobile-first workout app: start from ready-made programs (Full Body, Upper/Lower, Push Pull Legs, Arnold Split) or build your own routines, train them with a timer and set tracking, and review weekly stats and personal records. Built with Vue 3, strict TypeScript and Vuetify, with light/dark themes, English/Spanish, and persistence behind the Repository pattern so a backend can be plugged in without touching the UI.",
+      es: "App de entrenamiento mobile-first: parte de programas listos (Full Body, Upper/Lower, Push Pull Legs, Arnold Split) o crea tus propias rutinas, entrénalas con cronómetro y marcado de series, y revisa las estadísticas semanales y tus récords personales. Hecha con Vue 3, TypeScript estricto y Vuetify, con tema claro/oscuro, español/inglés y persistencia detrás del patrón Repository para conectar un backend sin tocar la interfaz.",
+    },
+    stack: ["Vue 3", "TypeScript", "Vuetify", "Vue Router", "Vitest", "PWA"],
+    category: { en: "Mobile · PWA", es: "Móvil · PWA" },
+    icon: Dumbbell,
+    links: {
+      code: `${GITHUB}/pulso`,
+      demo: "https://pulso-workout.netlify.app/",
+    },
+    image: {
+      src: "/images/pulso.png",
+      alt: {
+        en: "Three Pulso screens: the home screen with training programs, a workout in progress with completed sets, and a routine's detail with duration, sets and volume",
+        es: "Tres pantallas de Pulso: el inicio con los programas de entrenamiento, un entrenamiento en curso con series completadas y el detalle de una rutina con duración, series y volumen",
+      },
+    },
+    featured: false,
   },
   {
     slug: "computer-simulator",
